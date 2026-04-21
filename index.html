@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAHLAWANKU — Kenali Pahlawan Bangsa</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Crimson+Pro:ital,wght@0,400;0,600;1,400;1,600&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- BACKGROUND -->
+<div class="batik-bg">
+  <div class="batik-pattern"></div>
+  <div class="orb orb1"></div>
+  
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="particles" id="particles"></div>
+</div>
+
+<canvas id="confetti-canvas"></canvas>
+<div class="combo-ind" id="combo-ind"></div>
+<div class="toast" id="toast"></div>
+<div class="info-popup" id="info-popup">
+  <div class="popup-name" id="popup-name"></div>
+  <div class="popup-text" id="popup-text"></div>
+</div>
+
+<!-- AUDIO TOGGLE BUTTON -->
+<button class="audio-btn" id="audio-toggle" onclick="toggleMute()" title="Toggle Suara">🔊</button>
+
+<!-- ============================
+     PAGE 1 — LANDING
+     ============================ -->
+<div class="page active" id="page-landing">
+  <div class="landing-wrap">
+
+    <!-- Emblem -->
+    <div class="landing-emblem">
+      <svg class="emblem-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="60" r="57" stroke="#C9A227" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.45"/>
+        <circle cx="60" cy="60" r="48" stroke="#C9A227" stroke-width="0.8" opacity="0.25"/>
+        <circle cx="60" cy="60" r="57" stroke="#C9A227" stroke-width="0.5" opacity="0.2"/>
+        <path d="M60 8 L67 38 L97 38 L73 56 L82 86 L60 68 L38 86 L47 56 L23 38 L53 38 Z" fill="url(#starGrad)"/>
+        <circle cx="60" cy="55" r="18" fill="#1C1508" stroke="#C9A227" stroke-width="0.8" opacity="0.6"/>
+        <rect x="44" y="48" width="32" height="7" rx="1" fill="#C8001A" opacity="0.9"/>
+        <rect x="44" y="55" width="32" height="7" rx="1" fill="#FFF6E0" opacity="0.9"/>
+        <circle cx="60" cy="15" r="2.5" fill="#F5C842"/>
+        <circle cx="85" cy="30" r="2" fill="#F5C842" opacity="0.7"/>
+        <circle cx="35" cy="30" r="2" fill="#F5C842" opacity="0.7"/>
+        <circle cx="95" cy="55" r="1.5" fill="#F5C842" opacity="0.5"/>
+        <circle cx="25" cy="55" r="1.5" fill="#F5C842" opacity="0.5"/>
+        <path d="M30 95 Q60 82 90 95" stroke="#C9A227" stroke-width="0.8" fill="none" opacity="0.4"/>
+        <defs>
+          <linearGradient id="starGrad" x1="23" y1="8" x2="97" y2="86" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F5C842"/>
+            <stop offset="50%" stop-color="#C9A227"/>
+            <stop offset="100%" stop-color="#8A6E1A"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="pretitle">🇮🇩 Permainan Edukasi Nasional</div>
+    <div class="main-title">PAHLAWANKU</div>
+    <div class="subtitle">Kenali &amp; Jaga Warisan Bangsa</div>
+
+    <div class="ornament">
+      <div class="orn-line"></div>
+      <div class="orn-diamond"></div>
+      <div class="orn-line"></div>
+    </div>
+
+    <div class="desc">
+      Uji kecerdasan dan ingatanmu! Cocokkan nama pahlawan nasional Indonesia dengan jasa dan perjuangan mereka. Tiga level menanti, dari pemula hingga legendaris!
+    </div>
+
+    <button class="btn-start" onclick="showPage('page-level')">
+      <span class="btn-icon">⚔️</span>
+      MULAI BERMAIN
+    </button>
+
+    <div class="landing-stats">
+      <div style="text-align:center">
+        <div class="l-stat-num">20+</div>
+        <div class="l-stat-label">Pahlawan</div>
+      </div>
+      <div style="text-align:center">
+        <div class="l-stat-num">3</div>
+        <div class="l-stat-label">Level</div>
+      </div>
+      <div style="text-align:center">
+        <div class="l-stat-num">∞</div>
+        <div class="l-stat-label">Semangat</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================
+     PAGE 2 — LEVEL SELECT
+     ============================ -->
+<div class="page" id="page-level">
+  <button class="page-nav-back" onclick="showPage('page-landing')">← Kembali</button>
+
+  <div class="page-hdr">
+    <div class="sec-title">Pilih Level</div>
+    <div class="sec-sub">Seberapa jauh pengetahuanmu tentang pahlawan bangsa?</div>
+    <div class="hdr-divider"></div>
+  </div>
+
+  <!-- High Score -->
+  <div class="hs-panel">
+    <div class="hs-box">
+      <div class="hs-label">🏆 Skor Tertinggi</div>
+      <div class="hs-row">
+        <div class="hs-cell">
+          <div class="hs-lv lv1c">● Level 1 — Pemula</div>
+          <div class="hs-val" id="hs-1">—</div>
+          <div class="hs-det" id="hs-1-det">Belum dimainkan</div>
+        </div>
+        <div class="hs-cell">
+          <div class="hs-lv lv2c">● Level 2 — Pejuang</div>
+          <div class="hs-val" id="hs-2">—</div>
+          <div class="hs-det" id="hs-2-det">Belum dimainkan</div>
+        </div>
+        <div class="hs-cell">
+          <div class="hs-lv lv3c">● Level 3 — Legendaris</div>
+          <div class="hs-val" id="hs-3">—</div>
+          <div class="hs-det" id="hs-3-det">Belum dimainkan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level Cards -->
+  <div class="levels-wrap">
+
+    <!-- LV 1 -->
+    <div class="lv-card lv1" onclick="startGame(1)">
+      <div class="lv-bg-num">1</div>
+      <span class="lv-icon">🌱</span>
+      <div class="lv-name">PEMULA</div>
+      <div class="lv-tag">Langkah pertama sang pahlawan</div>
+      <div class="lv-rows">
+        <div class="lv-row"><span class="lv-row-lbl">🃏 Pasangan</span><span class="lv-row-val">8 Pasang</span></div>
+        <div class="lv-row"><span class="lv-row-lbl">⏱️ Waktu</span><span class="lv-row-val">120 Detik</span></div>
+        <div class="lv-row"><span class="lv-row-lbl">⭐ Bonus</span><span class="lv-row-val">Waktu × 2</span></div>
+      </div>
+      <div class="lv-stars">
+        <span class="lv-star on">⭐</span>
+        <span class="lv-star">⭐</span>
+        <span class="lv-star">⭐</span>
+      </div>
+      <button class="btn-play">MAINKAN →</button>
+    </div>
+
+    <!-- LV 2 -->
+    <div class="lv-card lv2" onclick="startGame(2)">
+      <div class="lv-bg-num">2</div>
+      <span class="lv-icon">⚔️</span>
+      <div class="lv-name">PEJUANG</div>
+      <div class="lv-tag">Nyalakan api perjuangan bangsa</div>
+      <div class="lv-rows">
+        <div class="lv-row"><span class="lv-row-lbl">🃏 Pasangan</span><span class="lv-row-val">10 Pasang</span></div>
+        <div class="lv-row"><span class="lv-row-lbl">⏱️ Waktu</span><span class="lv-row-val">90 Detik</span></div>
+        <div class="lv-row"><span class="lv-row-lbl">⭐ Bonus</span><span class="lv-row-val">Waktu × 3</span></div>
+      </div>
+      <div class="lv-stars">
+        <span class="lv-star on">⭐</span>
+        <span class="lv-star on">⭐</span>
+        <span class="lv-star">⭐</span>
+      </div>
+      <button class="btn-play">MAINKAN →</button>
+    </div>
+
+    <!-- LV 3 -->
+    <div class="lv-card lv3" onclick="startGame(3)">
+      <div class="lv-bg-num">3</div>
+      <span class="lv-icon">🔥</span>
+      <div class="lv-name">LEGENDARIS</div>
+      <div class="lv-tag">Hanya pahlawan sejati yang lolos!</div>
+      <div class="lv-rows">
+        <div class="lv-row"><span class="lv-row-lbl">🃏 Pasangan</span><span class="lv-row-val">12 Pasang</span></div>
+        <div class="lv-row"><span class="lv-row-lbl">⏱️ Waktu</span><span class="lv-row-val">60 Detik</span></div>
+        <div class="lv-row"><span class="lv-row-lbl">⭐ Bonus</span><span class="lv-row-val">Waktu × 5</span></div>
+      </div>
+      <div class="lv-stars">
+        <span class="lv-star on">⭐</span>
+        <span class="lv-star on">⭐</span>
+        <span class="lv-star on">⭐</span>
+      </div>
+      <button class="btn-play">MAINKAN →</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================
+     PAGE 3 — GAME
+     ============================ -->
+<div class="page" id="page-game">
+  <div class="hud">
+    <button class="hud-back" onclick="confirmBack()">← Keluar</button>
+    <div class="hud-center">
+      <div class="hud-gtitle">PAHLAWANKU</div>
+      <div class="hud-badge" id="hud-badge">Level 1 — Pemula</div>
+    </div>
+    <div class="hud-stats">
+      <div class="hud-stat">
+        <div class="hud-val" id="hud-skor">0</div>
+        <div class="hud-lbl">Skor</div>
+      </div>
+      <div class="hud-stat">
+        <div class="hud-val" id="hud-pasang">0/8</div>
+        <div class="hud-lbl">Pasang</div>
+      </div>
+      <div class="hud-stat">
+        <div class="hud-val" id="hud-timer">120</div>
+        <div class="hud-lbl">Detik</div>
+      </div>
+    </div>
+  </div>
+  <div class="prog-bar">
+    <div class="prog-fill" id="prog-fill" style="width:0%"></div>
+  </div>
+  <div class="game-area">
+    <div class="card-grid" id="card-grid"></div>
+  </div>
+</div>
+
+<!-- ============================
+     PAGE 4 — RESULT
+     ============================ -->
+<div class="page" id="page-result">
+  <div class="result-wrap">
+    <span class="res-crown" id="res-crown">🏆</span>
+    <div class="res-title win" id="res-title">LUAR BIASA!</div>
+    <div class="res-sub" id="res-sub">Kamu pahlawan pengetahuan sejati!</div>
+    <div class="res-stars">
+      <span class="res-star" id="rs1">⭐</span>
+      <span class="res-star" id="rs2">⭐</span>
+      <span class="res-star" id="rs3">⭐</span>
+    </div>
+    <div class="res-board">
+      <div style="text-align:center">
+        <div class="res-si-val" id="res-skor">0</div>
+        <div class="res-si-lbl">Total Skor</div>
+      </div>
+      <div style="text-align:center">
+        <div class="res-si-val" id="res-pasang">0</div>
+        <div class="res-si-lbl">Pasangan</div>
+      </div>
+      <div style="text-align:center">
+        <div class="res-si-val" id="res-waktu">0s</div>
+        <div class="res-si-lbl">Sisa Waktu</div>
+      </div>
+    </div>
+    <div class="new-rec" id="new-rec" style="display:none">🏅 REKOR BARU! Skor Tertinggi!</div>
+    <div class="res-btns">
+      <button class="btn-res pri" onclick="replayGame()">🔄 Main Lagi</button>
+      <button class="btn-res sec" onclick="showPage('page-level')">📋 Pilih Level</button>
+      <button class="btn-res sec" onclick="showPage('page-landing')">🏠 Menu</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
